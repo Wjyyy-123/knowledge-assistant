@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简历对照 · Knowledge Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header><nav>
+    <strong><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#146454"/>
+      <path d="M8 8v16M23 8l-9 8 9 8" stroke="white" stroke-width="3" fill="none"/>
+    </svg>Knowledge Assistant</strong>
+    <a href="/docs" target="_blank">API 文档 ↗</a>
+  </nav></header>
+  <main>
+    <section class="intro">
+      <div><h1>简历与岗位对照</h1><p>找出简历中能支撑岗位要求的经历，查看原文和补充建议。</p></div>
+      <button type="button" id="sample">填入示例</button>
+    </section>
+    <form>
+      <div id="inputs">
+        <section>
+          <label for="job">岗位描述</label>
+          <textarea id="job" name="job" placeholder="粘贴岗位职责和技能要求…" maxlength="50000"></textarea>
+          <label class="upload">上传岗位描述<input type="file" name="job_file" accept=".txt,.md,.pdf,.docx"></label>
+        </section>
+        <section>
+          <label for="resume">个人简历</label>
+          <textarea id="resume" name="resume" placeholder="粘贴个人技能和项目经历…" maxlength="50000"></textarea>
+          <label class="upload">上传简历<input type="file" name="resume_file" accept=".txt,.md,.pdf,.docx"></label>
+        </section>
+      </div>
+      <footer>
+        <small>本地规则分析 · 支持 TXT、MD、PDF、DOCX，每份最多 5 MB</small>
+        <button id="submit">开始分析 →</button>
+      </footer>
+    </form>
+    <p role="alert"></p>
+    <section id="report" aria-live="polite"></section>
+  </main>
+</body>
+</html>
