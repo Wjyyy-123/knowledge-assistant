@@ -22,8 +22,19 @@
 | 项目后端使用 FastAPI，我负责 React 前端页面。 | 项目使用了 FastAPI，简历只明确了本人的前端职责。 | 如果也参与过后端开发，补充自己负责的接口及其用途。 |
 | 熟悉 Python。 | 简历中未找到使用 FastAPI 开发接口的描述，暂时无法判断是否掌握。 | 如果还没做过，可以练习编写一个接收问题并返回 JSON 的接口。 |
 
-## 项目进度
+## 本地运行
 
-目前正在整理需求和验收示例。功能实现后，将用上面的三种情况检查助手能否准确引用原文并判断个人职责。
+在 Python 3.12 虚拟环境中运行：
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+打开 [简历分析页面](http://127.0.0.1:8765/)，点击「填入示例」和「开始分析」。也可以上传 TXT、Markdown、可选中文字的 PDF 或 DOCX 文件。接口契约和请求示例见 [FastAPI 文档](http://127.0.0.1:8765/docs)。
+
+## 当前能力
+
+首版使用预设技能词和职责关键词匹配原文，分析过程在本机完成。跨句描述、隐含职责和复杂否定可能造成误判，请结合引用的原文核对结果。
 
 [查看需求与验收标准（Issue #1）](https://github.com/Wjyyy-123/knowledge-assistant/issues/1)
